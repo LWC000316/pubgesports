@@ -10,7 +10,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create
     show-sql: true
     properties:
       hibernate:
@@ -20,6 +20,20 @@ spring:
 server:
   port: 8080
 
+pubg:
+  api:
+    base-url: https://api.pubg.com
+    key: REMOVED_PUBG_API_KEY
+    allowed-tiers:
+      - PWS
+      - PCL
+      - PGS
+      - PGC
+      - PNC
+      - EWC
+
+
 logging:
   level:
     com.pubg.esports: DEBUG
+
