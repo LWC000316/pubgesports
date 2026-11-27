@@ -2,6 +2,27 @@
  "data": [
   {
    "type": "tournament",
+   "id": "as-pbgcd26",
+   "attributes": {
+    "createdAt": "2026-11-27T07:34:26Z"
+   }
+  },
+  {
+   "type": "tournament",
+   "id": "as-pbgab26",
+   "attributes": {
+    "createdAt": "2026-11-27T06:11:57Z"
+   }
+  },
+  {
+   "type": "tournament",
+   "id": "as-2pub26",
+   "attributes": {
+    "createdAt": "2026-11-27T01:17:51Z"
+   }
+  },
+  {
+   "type": "tournament",
    "id": "na-pcrf",
    "attributes": {
     "createdAt": "2026-11-22T21:00:22Z"
