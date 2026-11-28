@@ -2,6 +2,13 @@
  "data": [
   {
    "type": "tournament",
+   "id": "sea-pac26",
+   "attributes": {
+    "createdAt": "2026-11-28T12:05:14Z"
+   }
+  },
+  {
+   "type": "tournament",
    "id": "sea-pic26",
    "attributes": {
     "createdAt": "2026-11-27T12:36:39Z"
