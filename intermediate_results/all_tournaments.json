@@ -2,6 +2,13 @@
  "data": [
   {
    "type": "tournament",
+   "id": "cn-cjj",
+   "attributes": {
+    "createdAt": "2026-11-30T07:18:48Z"
+   }
+  },
+  {
+   "type": "tournament",
    "id": "sea-pac26",
    "attributes": {
     "createdAt": "2026-11-28T12:05:14Z"
