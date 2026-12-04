@@ -22,7 +22,7 @@ PWS(한국) · PCL(중국) · EMEA · AMER · PTS(태국) · PVS(베트남) 6개
 팀 카드에서 선수를 누르면 감도 13항목과 장비 목록을 보여 줍니다. 리그 명단은 각 권역 최신 대회 참가 명단을 기준으로 합니다.
 
 ### 2. 인기 선수 (HOT)
-선수 상세 조회를 ISO 주차별로 집계해 많이 본 선수를 정렬합니다.
+선수 상세 조회를 ISO 주차별로 집계해 많이 본 선수를 정렬합니다. 같은 방문자의 반복 조회는 30분에 한 번만 세어 순위 조작을 막습니다.
 
 ### 3. 대회 아카이브
 분류 → 시리즈 → 연도 → 대회 → 단계 순으로 좁혀 들어가고, 단계마다 **리더보드 / 선수 스탯 / 매치로그**를 봅니다.
@@ -73,7 +73,7 @@ PUBG 공식 API (분당 10회 제한)          Liquipedia (CC-BY-SA)
 | Backend | Java 17 · Spring Boot 3.2 (Web, Data JPA) · PostgreSQL 16 · Flyway · Gradle |
 | Frontend | React 18 · Vite 5 · Canvas API · lucide-react |
 | Data | Python (NumPy) · PowerShell · GitHub Actions |
-| Infra | Docker Compose (PostgreSQL) |
+| Infra | Docker Compose (PostgreSQL) · GitHub Actions (수집 자동화, CI) |
 
 **설계 메모**
 - DB에는 팀 · 선수 · 세팅 · 장비 · 조회수만 둡니다 (엔티티 6개, 스키마는 Flyway로 관리, `ddl-auto: validate`).
@@ -126,7 +126,8 @@ http://localhost:5173 에 접속합니다. 개발 서버가 `/api/*`를 8080으�
 - **데이터 공백:** 선수 감도는 24%, 장비는 1%만 채워져 있습니다. 공식 API와 리퀴피디아 어디에도 없는 값이라 직접 모아야 합니다.
 - **종합 점수는 재구성 값:** 공식 숫자가 아니라 최소제곱으로 맞춘 값입니다.
 - **EWC 대회:** 공식 API에서 선수 이름이 익명화되어 집계하지 않습니다.
-- **다음 계획:** 핵심 로직(대회 단계 묶기, 좌표 변환, 배점 재구성) 테스트 추가 · 반응형 레이아웃 · 클라우드 배포
+- **테스트:** 조회수 제한과 기간 계산에 단위 테스트가 있고, 코드가 바뀌면 GitHub Actions(CI)가 테스트와 빌드를 돌립니다. 대회 단계 묶기 · 좌표 변환 · 배점 재구성 테스트는 추가할 예정입니다.
+- **다음 계획:** 반응형 레이아웃 · 클라우드 배포
 
 ---
 
