@@ -27,6 +27,10 @@ spring:
 
 server:
   port: 8080
+  # 리버스 프록시(Nginx·로드밸런서) 뒤에서는 FORWARD_HEADERS=framework 로 켠다.
+  # 그래야 X-Forwarded-For 의 실제 방문자 IP 로 조회수 제한이 걸린다.
+  # 프록시 없이 직접 노출할 때는 none 으로 둔다 (헤더 위조로 제한을 피하지 못하게).
+  forward-headers-strategy: ${FORWARD_HEADERS:none}
 
 app:
   seed:
