@@ -1,7 +1,6 @@
 # ingest — 리그 시드 수집 도구
 
-`scripts/` 는 지난 조사의 **기록**이고 다시 돌리는 물건이 아니다. 이 디렉터리는 반대로
-**반복 실행하는 도구**다. PCL 을 채운 절차를 EMEA·AMER·APAC 에 그대로 다시 쓰기 위한 것이다.
+이 디렉터리는 **반복 실행하는 수집 도구**다. PCL 을 채운 절차를 EMEA·AMER·APAC 에 그대로 다시 쓰기 위한 것이다.
 
 ## 데이터가 흐르는 길
 
@@ -21,14 +20,13 @@
 | 주소 | `liquipedia.net/pubg/api.php` | `api.liquipedia.net/api/v3` |
 | 키 | **불필요 (공개)** | 승인 필요 |
 | 받는 것 | 위키 원문(wikitext) → 직접 파싱 | 정규화된 레코드 |
-| 이 레포의 사용 이력 | **`scripts/59`·`63` 등 8개가 이미 사용** | 아직 없음 |
+| 이 레포의 사용 이력 | **PWS·PCL 시드 수집에 사용** | 아직 없음 |
 
 **이 디렉터리(`ingest/`)는 LPDB v3 용이다.** 키가 없으면 돌릴 수 없다.
 
 **키가 없어도 리그를 추가할 수 있다.** 현재 PWS 24팀 데이터가 MediaWiki 경로로 들어왔다.
-`scripts/59_fetch_liquipedia_pws_teams.py` 가 `action=parse` 로 대회 문서 원문을 받아
-`{{Opponent|팀명}}` / `{{Person|닉네임}}` 을 정규식으로 뽑고, `scripts/63` 이 `action=query`
-로 로고 이미지 URL 을, `65` 가 파일을 받았다. 같은 방식을 다른 리그에 쓸 수 있다.
+`action=parse` 로 대회 문서 원문을 받아 `{{Opponent|팀명}}` / `{{Person|닉네임}}` 을
+정규식으로 뽑고, `action=query` 로 로고 이미지 URL 을 받아 파일을 내려받는다. 같은 방식을 다른 리그에 쓸 수 있다.
 
 **선택 기준**: 지금 당장 필요하면 MediaWiki, 문서 형식 변경에 덜 깨지는 안정성을 원하면
 LPDB. MediaWiki 는 위키 문법을 정규식으로 파싱하므로 문서 구조가 바뀌면 깨진다.
@@ -50,8 +48,7 @@ export LIQUIPEDIA_CONTACT=you@example.com   # 약관상 User-Agent 에 연락처
 `d8f04a7` 에서 전부 환경변수로 옮겼다.
 
 MediaWiki 경로도 약관상 **연락처가 포함된 User-Agent** 와 gzip 수락이 필요하다.
-`scripts/59` 의 User-Agent 에 있는 `contact@pubgproject.local` 은 존재하지 않는 도메인이므로
-재사용할 때 실제 연락처로 바꿀 것.
+User-Agent 의 연락처는 `LIQUIPEDIA_CONTACT` 환경변수로 실제 주소를 넣는다.
 
 ## 리그 하나 추가하기 (MediaWiki 경로 — 키 불필요, PCL 을 이걸로 했다)
 
@@ -132,8 +129,7 @@ python ingest/verify_seed.py intermediate_results/pcl_seed_draft.json --compare-
 대회 구조를 확인하고 `--seed-map` 으로 명시한다.
 
 **트로피는 더 이상 다루지 않는다** (2026-09-29 결정). 엔티티·DTO·시드 필드를 전부 제거했다.
-PWS 때 사람이 읽어 확정했으나 두 번 정정이 있었고(보고서 26·27) 화면에서도 쓰이지 않았다.
-당시 기록은 `scripts/66·68·69` 와 보고서 25·26·29 에 감사 기록으로 남아 있다.
+PWS 때 사람이 읽어 확정했으나 두 번 정정이 있었고 화면에서도 쓰이지 않았다.
 
 ## 리그별 결정
 
@@ -182,7 +178,7 @@ python ingest/check_freshness.py --league PTS
 
 | 키 | 뜻 |
 |---|---|
-| `teamAliases` | 시드 표기 → 위키 표기. PWS 6팀이 `scripts/59` 시절 표기라 다르다 |
+| `teamAliases` | 시드 표기 → 위키 표기. PWS 6팀이 예전 표기라 다르다 |
 | `subset` | 시드가 문서 참가팀의 부분집합. PCL 은 40팀 중 Stage S 24팀 |
 | `rostersFromHtml` | 로스터를 렌더 HTML 에서 읽어야 하는 대회 (PTS Phase 2) |
 | `latestConfirmedAt` | 시작일이 없어 자동 판정이 안 되는 대회를 사람이 최신이라 확인한 날 (PVS) |
@@ -251,7 +247,7 @@ PCL 은 40팀이 Stage B·A·S 세 단계로 나뉘어 PWS 와 구조가 다르�
 `build_league_seed.py` 상단의 `*_KEYS` 매핑은 **실제 응답으로 확인하기 전의 추정**이다.
 키를 받으면 `--dump-fields` 를 먼저 돌려 진짜 필드명을 보고 그 부분을 고쳐야 한다.
 로고 URL 을 LPDB `team` 이 주지 않으면 MediaWiki `imageinfo` 를 병행해야 한다
-(`scripts/63` 에 전례가 있다).
+(`mediawiki_client.py` 의 `imageinfo` 호출을 참고).
 
 ---
 
@@ -534,9 +530,7 @@ PCL 4 · EMEA 3 · PWS 2 · PTS 2 · PVS 1 로 여섯 권역 중 다섯이 들�
 
 ## 대회 아카이브 (대회 탭)
 
-wwcd.lol 구조를 참고해 **글로벌 · 지역리그 · 스크림** 3분류로 둔다. 데이터는 공식
-PUBG API 에서 직접 받는다 — wwcd.lol 의 Supabase 키가 예전에 저장소에 들어 있어
-제거한 이력이 있으므로 그쪽 데이터·API 는 쓰지 않는다.
+**글로벌 · 지역리그 · 스크림** 3분류로 둔다. 데이터는 공식 PUBG API 에서 직접 받는다.
 
 ```bash
 powershell -NoProfile -File ingest/fetch_tournament.ps1 <대회id>     # 원본 저장 (이어받기 지원)

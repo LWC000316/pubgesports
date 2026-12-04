@@ -44,7 +44,7 @@ export default function MatchLogMap({ log, title }) {
   const [selectedTeam, setSelectedTeam] = useState(null);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [zoom, setZoom] = useState(1);
-  // 그리기 도구. wwcd 의 왼쪽 도구모음에 해당한다. 전부 화면에만 남고
+  // 그리기 도구. 전부 화면에만 남고
   // 데이터에는 손대지 않는다 — 작전 설명용이다.
   const [tool, setTool] = useState(null);   // pen | arrow | poly | circle | erase | measure
   const [shapes, setShapes] = useState([]);
@@ -464,7 +464,7 @@ export default function MatchLogMap({ log, title }) {
       setShapes(v => [...v, u[u.length - 1]]); return u.slice(0, -1); });
   }, []);
 
-  // 단축키. wwcd 와 같은 글자를 쓴다 — 손이 기억하는 쪽이 낫다.
+  // 단축키.
   useEffect(() => {
     const onKey = e => {
       if (e.target.tagName === 'INPUT') return;

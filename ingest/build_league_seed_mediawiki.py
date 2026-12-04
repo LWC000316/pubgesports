@@ -2,7 +2,7 @@
 리그 시드 초안을 리퀴피디아 **MediaWiki API** 로 만든다. API 키가 필요 없다.
 
 LPDB v3 를 쓰는 build_league_seed.py 와 같은 일을 하지만 승인 키 없이 동작한다.
-현재 PWS 데이터도 이 경로로 수집됐다(scripts/59·63·65).
+현재 PWS 데이터도 이 경로로 수집했다.
 
 출력 스키마는 primary_data/pws2_teams_verified.json 과 동일하다. DataInitializer 가
 그 형식만 읽기 때문이다.
@@ -16,8 +16,7 @@ LPDB v3 를 쓰는 build_league_seed.py 와 같은 일을 하지만 승인 키 �
   5) 사람이 원문과 대조한 뒤 primary_data/<리그>_teams_verified.json 으로 옮긴다
 
 선수 세팅(mouseDpi·generalSens·mouseName)은 **넣지 않는다.** 리퀴피디아에 없는 값이다.
-PWS 는 scripts/60 이 전원에게 800/32/동일 마우스를 일괄로 붙여서 지금도 가짜값이 남아 있다.
-같은 실수를 반복하지 않는다.
+모르는 값을 기본값으로 일괄 채우지 않는다.
 """
 
 import argparse
@@ -74,8 +73,8 @@ def _fold(text):
 def clean_team_name(name):
     """
     리퀴피디아는 동명 팀을 문서명으로 구분한다 — 'ZEAL (Chinese team)'.
-    화면에는 팀 이름만 쓰므로 그 접미사를 뗀다. scripts/60 이 PWS 에서
-    ' (Korean team)' 에 대해 했던 것과 같은 처리다.
+    화면에는 팀 이름만 쓰므로 그 접미사를 뗀다 ('ZEAL (Chinese team)' → 'ZEAL',
+    'XX (Korean team)' → 'XX').
     """
     return re.sub(r"\s*\((?:[A-Za-z]+\s+)?team\)\s*$", "", name).strip()
 

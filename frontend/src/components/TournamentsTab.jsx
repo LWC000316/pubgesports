@@ -10,7 +10,7 @@ import MatchLogMap from './tournaments/MatchLogMap';
 
 const EMPTY = [];
 
-// wwcd.lol 과 같은 3분류다 (사용자 지시).
+// 대회 분류: 글로벌 · 지역 리그 · 스크림.
 const CATEGORIES = [
   { id: 'global', label: 'GLOBAL', desc: '글로벌 대회', icon: Globe },
   { id: 'regional', label: 'REGIONAL', desc: '지역 리그', icon: Shield },
@@ -550,7 +550,7 @@ function MatchHeadline({ match }) {
 function Standings({ rows, matchesPerTeam }) {
   if (rows.length === 0) return null;
 
-  // 사용자가 지정한 열 순서다. 순위점수·킬점수는 화면에서 "순위"·"킬" 로 줄여 쓴다.
+  // 열 순서. 순위점수·킬점수는 화면에서 "순위"·"킬" 로 줄여 쓴다.
   const COLS = [
     { key: 'matches', label: '경기' },
     { key: 'wwcd', label: '치킨', gold: true },

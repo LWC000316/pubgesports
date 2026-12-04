@@ -2,7 +2,7 @@
 리퀴피디아 MediaWiki API 클라이언트 (api.php).
 
 LPDB v3(`liquipedia_client.py`)와 달리 **API 키가 필요 없다.** 현재 PWS 팀 데이터가
-이 경로로 수집됐다(scripts/59·63·65).
+이 경로로 수집했다.
 
 약관(https://liquipedia.net/api-terms-of-use)에서 이 파일이 지키는 것:
   - 연락처가 포함된 User-Agent (없으면 403 이 돌아온다)
