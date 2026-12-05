@@ -2,6 +2,13 @@
  "data": [
   {
    "type": "tournament",
+   "id": "cn-lrw26",
+   "attributes": {
+    "createdAt": "2026-12-05T06:40:43Z"
+   }
+  },
+  {
+   "type": "tournament",
    "id": "as-pgc26s3",
    "attributes": {
     "createdAt": "2026-12-04T11:30:26Z"
