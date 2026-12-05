@@ -13,6 +13,10 @@
 | 경기 복기 데이터 | **351개 단계, 8,400여 경기** 매치로그 |
 | 수집 | GitHub Actions가 5~6시간마다 **자동 수집** |
 
+| 맵 히트맵 (자기장 페이즈별 안전 구역 비율) | 대회 리더보드 |
+|---|---|
+| ![heatmap](docs/heatmap.png) | ![leaderboard](docs/leaderboard.png) |
+
 ---
 
 ## 주요 기능
