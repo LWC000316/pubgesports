@@ -1,0 +1,29 @@
+{
+  "matches": [
+    {
+      "id": "fdba3667-2c65-458b-be4d-b8828282788c",
+      "startedAt": "2026-12-06T11:00:58Z",
+      "map": "Baltic_Main"
+    },
+    {
+      "id": "d80604c3-b92a-401e-9553-3cddc5eb4044",
+      "startedAt": "2026-12-06T11:37:20Z",
+      "map": "Desert_Main"
+    },
+    {
+      "id": "ed6eccc8-4e11-46c5-bfb1-bd0bab645a1a",
+      "startedAt": "2026-12-06T12:19:12Z",
+      "map": "Tiger_Main"
+    },
+    {
+      "id": "cd287db8-0076-4321-aeab-58ff25012913",
+      "startedAt": "2026-12-06T12:53:09Z",
+      "map": "Neon_Main"
+    },
+    {
+      "id": "d956eca2-6589-49ec-bad9-ae37f560ce5f",
+      "startedAt": "2026-12-06T13:32:04Z",
+      "map": "Baltic_Main"
+    }
+  ]
+}
