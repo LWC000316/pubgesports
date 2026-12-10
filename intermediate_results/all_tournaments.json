@@ -2,6 +2,13 @@
  "data": [
   {
    "type": "tournament",
+   "id": "cn-dgl",
+   "attributes": {
+    "createdAt": "2026-12-10T08:14:20Z"
+   }
+  },
+  {
+   "type": "tournament",
    "id": "as-pgc26sf",
    "attributes": {
     "createdAt": "2026-12-06T11:32:40Z"
